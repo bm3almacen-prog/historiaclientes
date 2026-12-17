@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BM3 MOTOS SRL — Historial de Unidades y Firmas</title>
+    <style>
+        :root {
+            --bg-app: #eef2f6;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f8fafc;
+            --navy-950: #091120;
+            --navy-900: #0f172a;
+            --navy-800: #1e293b;
+            --slate-600: #475569;
+            --slate-500: #64748b;
+            --slate-300: #cbd5e1;
+            --slate-200: #e2e8f0;
+            --amber-600: #d97706;
+            --amber-500: #f59e0b;
+            --amber-100: #fef3c7;
+            --emerald-700: #047857;
+            --emerald-600: #059669;
+            --emerald-100: #d1fae5;
+            --emerald-50: #ecfdf5;
+            --rose-600: #e11d48;
+            --indigo-50: #eef2ff;
+            --radius-xl: 16px;
+            --radius-lg: 12px;
+            --radius-md: 9px;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.12);
+            --shadow-lg: 0 20px 45px -12px rgba(15, 23, 42, 0.25);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-app);
+            color: var(--navy-900);
+            line-height: 1.45;
+        }
+
+        .hidden { display: none !important; }
+
+        .topbar {
+            background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 100%);
+            color: #ffffff;
+            border-bottom: 3px solid var(--amber-500);
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            box-shadow: var(--shadow-md);
+        }
+
+        .topbar-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .brand { display: flex; align-items: center; gap: 12px; }
+
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, var(--amber-500), var(--amber-600));
+            color: var(--navy-950);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-title { margin: 0; font-size: 17px; font-weight: 800; }
+        .brand-sub { margin: 2px 0 0; font-size: 11.5px; color: #cbd5e1; }
+
+        .sync-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(15, 23, 42, 0.7);
+            color: #e2e8f0;
+            cursor: pointer;
+        }
+
+        .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+        .sync-badge.online { border-color: rgba(52, 211, 153, 0.45); background: rgba(6, 78, 59, 0.55); color: #a7f3d0; }
+        .sync-badge.online .sync-dot { background: #34d399; }
+        .sync-badge.syncing { border-color: rgba(251, 191, 36, 0.55); background: rgba(120, 53, 15, 0.55); color: #fde68a; }
+        .sync-badge.syncing .sync-dot { background: #fbbf24; }
+        .sync-badge.error { border-color: rgba(251, 113, 133, 0.5); background: rgba(136, 19, 55, 0.55); color: #fecdd3; }
+        .sync-badge.error .sync-dot { background: #fb7185; }
+
+        .main-container { max-width: 1320px; margin: 0 auto; padding: 22px 20px 56px; }
+
+        .section-header-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-xl);
+            padding: 20px 24px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .tag-badge {
+            display: inline-block;
+            background: var(--navy-900);
+            color: #fbbf24;
+            font-size: 10.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+        }
+
+        .section-title { margin: 0; font-size: 21px; font-weight: 800; color: var(--navy-900); }
+        .section-desc { margin: 4px 0 0; font-size: 13px; color: var(--slate-600); }
+
+        .toolbar-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+        .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .filter-pill {
+            appearance: none;
+            border: 1px solid var(--slate-300);
+            background: #ffffff;
+            color: var(--navy-800);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .filter-pill.active { background: var(--navy-900); border-color: var(--navy-900); color: #ffffff; }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--slate-300);
+            border-radius: var(--radius-md);
+            background: var(--bg-subtle);
+            color: var(--navy-900);
+            font-family: inherit;
+            font-size: 13.5px;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            background: #ffffff;
+            border-color: var(--amber-500);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+        }
+
+        .mono-bold { font-family: "Courier New", Courier, monospace !important; font-weight: 700 !important; }
+
+        .records-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        @media (max-width: 900px) { .records-grid { grid-template-columns: 1fr; } }
+
+        .record-card {
+            background: #ffffff;
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-xl);
+            padding: 18px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .record-card.status-almacen { border-left: 5px solid var(--amber-500); }
+        .record-card.status-entregado { border-left: 5px solid var(--emerald-600); }
+        .record-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .status-badge.almacen { background: var(--amber-100); color: #92400e; border: 1px solid #fcd34d; }
+        .status-badge.entregado { background: var(--emerald-100); color: var(--emerald-700); border: 1px solid #6ee7b7; }
+
+        .record-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px 14px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-lg);
+            padding: 12px;
+            font-size: 12.5px;
+        }
+
+        .record-meta-grid span { color: var(--slate-500); font-size: 11px; display: block; text-transform: uppercase; font-weight: 700; }
+        .record-meta-grid strong { color: var(--navy-900); }
+
+        .devolucion-info-box {
+            background: var(--emerald-50);
+            border: 1px solid #a7f3d0;
+            border-radius: var(--radius-md);
+            padding: 9px 12px;
+            font-size: 12px;
+            color: #064e3b;
+        }
+
+        .traslado-info-box {
+            background: var(--indigo-50);
+            border: 1px solid #c7d2fe;
+            border-radius: var(--radius-md);
+            padding: 9px 12px;
+            font-size: 12px;
+            color: #312e81;
+        }
+
+        .firmas-panel {
+            background: var(--bg-subtle);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-lg);
+            padding: 12px;
+        }
+
+        .firmas-panel-title {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--slate-600);
+            margin-bottom: 8px;
+        }
+
+        .firmas-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .firma-item {
+            background: #ffffff;
+            border: 1px dashed #cbd5e1;
+            border-radius: var(--radius-md);
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .firma-item.signed {
+            border-style: solid;
+            border-color: #6ee7b7;
+            background: var(--emerald-50);
+        }
+
+        .firma-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .fp-thumb {
+            width: 38px;
+            height: 48px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .fp-thumb img { width: 100%; height: 100%; object-fit: contain; }
+
+        .firma-meta {
+            font-size: 11.5px;
+            line-height: 1.3;
+            min-width: 0;
+        }
+
+        .firma-meta strong {
+            display: block;
+            color: var(--navy-900);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .firma-meta span {
+            color: var(--slate-500);
+            font-size: 10.5px;
+            display: block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .record-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 10px;
+            border-top: 1px solid var(--slate-100);
+        }
+
+        .btn {
+            appearance: none;
+            border: 1px solid transparent;
+            border-radius: var(--radius-lg);
+            padding: 8px 13px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: var(--radius-md); }
+        .btn-primary { background: var(--navy-900); color: #ffffff; }
+        .btn-amber { background: linear-gradient(135deg, var(--amber-500), var(--amber-600)); color: var(--navy-950); }
+        .btn-emerald { background: var(--emerald-700); color: #ffffff; }
+        .btn-outline { background: #ffffff; border-color: var(--slate-300); color: var(--navy-800); }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 17, 32, 0.72);
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .modal-shell {
+            background: #ffffff;
+            border-radius: var(--radius-xl);
+            width: 100%;
+            max-width: 460px;
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-shell.doc-shell {
+            max-width: 920px;
+            background: #e2e8f0;
+        }
+
+        .modal-toolbar {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            color: #ffffff;
+            padding: 12px 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .modal-scroll-area {
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        .a4-sheet {
+            width: 210mm;
+            min-height: 297mm;
+            background: #ffffff;
+            color: #0f172a;
+            padding: 11mm 13mm;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+            font-size: 10.5px;
+            line-height: 1.35;
+        }
+
+        .doc-header {
+            border: 2px solid #0f172a;
+            border-radius: 6px;
+            padding: 9px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .doc-header.restitucion { border-color: #065f46; background: #f6fefb; }
+        .doc-header.traslado { border-color: #1d4ed8; background: #f5f9ff; }
+        .doc-folio-box { border-left: 2px solid #0f172a; padding-left: 12px; text-align: right; white-space: nowrap; }
+        .doc-header.restitucion .doc-folio-box { border-left-color: #065f46; }
+        .doc-header.traslado .doc-folio-box { border-left-color: #1d4ed8; }
+
+        .doc-sec-title {
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 9.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 8px;
+            border-radius: 3px;
+            margin: 8px 0 5px;
+        }
+
+        .doc-sec-title.restitucion { background: #065f46; }
+        .doc-sec-title.traslado { background: #1e3a8a; }
+
+        .doc-table { width: 100%; border-collapse: collapse; font-size: 10px; }
+        .doc-table th, .doc-table td { border: 1px solid #94a3b8; padding: 4px 6px; text-align: left; vertical-align: top; }
+        .doc-table th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+
+        .checklist-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .doc-obs-box { border: 1px solid #94a3b8; border-radius: 4px; padding: 6px 8px; min-height: 38px; background: #fafafa; font-size: 10px; }
+        .doc-legal-box { border: 1px solid #6ee7b7; background: #ecfdf5; border-radius: 4px; padding: 6px 8px; font-size: 9.2px; color: #064e3b; margin-top: 8px; }
+
+        .signatures-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+        .signatures-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+        .sig-card {
+            border: 1px solid #64748b;
+            border-radius: 5px;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 122px;
+        }
+
+        .sig-body-flex { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: 18px; }
+        .sig-line-block { flex: 1; border-top: 1.5px solid #0f172a; padding-top: 4px; text-align: center; font-size: 8.8px; }
+
+        .huella-box {
+            width: 58px;
+            height: 74px;
+            border: 1px dashed #475569;
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2px;
+            font-size: 7px;
+            color: #475569;
+            text-align: center;
+            flex-shrink: 0;
+            background: #ffffff;
+        }
+
+        .huella-box.has-print { border: 1px solid #1e3a8a; background: #f8fafc; cursor: pointer; }
+        .huella-box img { width: 100%; height: 58px; object-fit: contain; display: block; }
+        .huella-box .fp-tag { font-size: 6px; font-weight: 800; color: #1e3a8a; line-height: 1; text-transform: uppercase; margin-top: 1px; }
+
+        .toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 80; display: flex; flex-direction: column; gap: 8px; max-width: 380px; }
+        .toast-msg {
+            background: var(--navy-900);
+            color: #ffffff;
+            border-left: 4px solid var(--amber-500);
+            border-radius: var(--radius-lg);
+            padding: 12px 15px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: var(--shadow-lg);
+        }
+        .toast-msg.success { border-left-color: var(--emerald-600); }
+        .toast-msg.error { border-left-color: var(--rose-600); }
+        .toast-msg.info { border-left-color: #38bdf8; }
+
+        #print-area { display: none; }
+
+        @media print {
+            @page { size: A4 portrait; margin: 8mm; }
+            html { background: #ffffff !important; }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            body.printing-acta { background: #ffffff !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
+            body.printing-acta > *:not(#print-area) { display: none !important; }
+            body.printing-acta #print-area { display: block !important; }
+            #print-area .a4-sheet { width: 100% !important; min-height: 0 !important; padding: 0 !important; box-shadow: none !important; }
+            .page-break-before { break-before: page; page-break-before: always; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="18.5" cy="17.5" r="3.5"/>
+                        <circle cx="5.5" cy="17.5" r="3.5"/>
+                        <circle cx="15" cy="5" r="1"/>
+                        <path d="M12 17.5V14l-3-3 4-3 2 3h2"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="brand-title">BM3 MOTOS SRL <span style="color:#fbbf24;">• Historial</span></h1>
+                    <p class="brand-sub">Consulta de Historial de Unidades, Firmas Biométricas e Impresión</p>
+                </div>
+            </div>
+
+            <button type="button" id="header-sync-badge" class="sync-badge" onclick="syncFromGoogleSheets(true)">
+                <span class="sync-dot"></span>
+                <span id="header-sync-text">Sincronizando...</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="section-header-card">
+            <div>
+                <span class="tag-badge">Historial de Unidades • Firmas e Impresión</span>
+                <h2 class="section-title">2. Historial de Unidades</h2>
+                <p class="section-desc">Consulte el estado de la unidad, registre firmas con huella dactilar e imprima los documentos correspondientes.</p>
+            </div>
+            <button type="button" class="btn btn-emerald" onclick="syncFromGoogleSheets(true)">🔄 Actualizar</button>
+        </div>
+
+        <div class="toolbar-row">
+            <div class="filter-pills">
+                <button type="button" id="filter-all" class="filter-pill active" onclick="setHistoryFilter('ALL')">Todos</button>
+                <button type="button" id="filter-ALMACEN" class="filter-pill" onclick="setHistoryFilter('ALMACEN')">🔒 En Almacén</button>
+                <button type="button" id="filter-ENTREGADO" class="filter-pill" onclick="setHistoryFilter('ENTREGADO')">✅ Entregados</button>
+            </div>
+            <div style="flex:1; max-width:380px; min-width:230px;">
+                <input type="text" id="search-historial" placeholder="Buscar por DNI, Placa, Chasis, Nombre o Folio..." oninput="renderHistorial()">
+            </div>
+        </div>
+
+        <div id="historial-list" class="records-grid"></div>
+    </main>
+
+    <!-- MODAL VERIFICACIÓN DE HUELLA -->
+    <div id="fingerprint-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-shell">
+            <div class="modal-toolbar">
+                <strong style="font-size:14px;">🔐 Verificación Biométrica de Huella</strong>
+                <button type="button" class="btn btn-outline" style="padding:5px 10px;" onclick="closeFingerprintModal()">✕ Cerrar</button>
+            </div>
+            <div style="padding:20px; text-align:center;">
+                <div style="width:150px; height:186px; margin:0 auto 14px; border:2px solid #1e3a8a; border-radius:14px; background:#f8fafc; padding:10px; display:flex; align-items:center; justify-content:center;">
+                    <img id="fp-modal-img" alt="Huella dactilar verificada" style="width:100%; height:100%; object-fit:contain;">
+                </div>
+                <div id="fp-modal-name" style="font-size:16px; font-weight:800; color:#0f172a;">-</div>
+                <div id="fp-modal-role" style="font-size:12px; font-weight:700; color:#1d4ed8; margin-bottom:12px;">-</div>
+                <div style="background:#f1f5f9; border:1px solid #cbd5e1; border-radius:10px; padding:12px; text-align:left; font-size:12px; line-height:1.55;">
+                    <div><strong>DNI Registrado:</strong> <span id="fp-modal-dni" class="mono-bold">-</span></div>
+                    <div><strong>Fecha / Hora:</strong> <span id="fp-modal-date">-</span></div>
+                    <div style="margin-top:4px;"><strong>Hash Único:</strong><br><span id="fp-modal-hash" style="font-family:'Courier New',monospace; font-size:10.5px; word-break:break-all; color:#065f46; font-weight:700;">-</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL VISTA PREVIA E IMPRESIÓN DE DOCUMENTOS -->
+    <div id="print-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-shell doc-shell">
+            <div class="modal-toolbar">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <strong style="font-size:14px;">Vista Previa de Documento A4</strong>
+                    <button type="button" id="btn-mode-ingreso" class="btn btn-sm btn-amber" onclick="setPrintMode('INGRESO')">Acta Recepción</button>
+                    <button type="button" id="btn-mode-salida" class="btn btn-sm btn-outline" onclick="setPrintMode('SALIDA')">Acta Devolución</button>
+                    <button type="button" id="btn-mode-integral" class="btn btn-sm btn-outline" onclick="setPrintMode('INTEGRAL')">Ambas Actas</button>
+                    <button type="button" id="btn-mode-traslado" class="btn btn-sm btn-outline hidden" onclick="setPrintMode('TRASLADO')">Acta Traslado</button>
+                </div>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" class="btn btn-sm btn-emerald" onclick="printActa()">🖨️ Imprimir / Guardar PDF</button>
+                    <button type="button" class="btn btn-sm btn-outline" onclick="closePrintModal()">✕ Cerrar</button>
+                </div>
+            </div>
+            <div class="modal-scroll-area"><div id="print-sheet-content" class="a4-sheet"></div></div>
+        </div>
+    </div>
+
+    <div id="print-area"></div>
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script>
+        const RECORDS_KEY = "motocustodia_erp_records_v5";
+        const CONFIG_KEY = "motocustodia_erp_config_v5";
+        const FINGERPRINTS_KEY = "motocustodia_erp_fingerprints_v5";
+        const OUTBOX_KEY = "motocustodia_erp_outbox_v5";
+        const DEFAULT_SHEETS_URL = "https://script.google.com/macros/s/AKfycbxyDGZgbrJI-H7hmfdBcgLE_wOjBVQK3qeN4nRTP-Vi6PGCbitd5tf1DQDONcdD9Xo/exec";
+
+        let records = [];
+        let historyFilter = "ALL";
+        let fingerprintRegistry = {};
+        let outbox = [];
+        let currentPrintRecordId = null;
+        let currentPrintMode = "INGRESO";
+        let currentTrasladoIdx = null;
+        let appConfig = {
+            empresaNombre: "BM3 IMPORT SRL",
+            empresaRuc: "20600467949",
+            empresaTelefono: "948 6047 54",
+            empresaDireccion: "Av. Tupac Amaru 1428-1432 int. 10 Trujillo",
+            sheetsUrl: DEFAULT_SHEETS_URL
+        };
+
+        function loadConfig() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(CONFIG_KEY) || "null");
+                if (saved) appConfig = { ...appConfig, ...saved };
+            } catch (e) {}
+            if (!appConfig.sheetsUrl) appConfig.sheetsUrl = DEFAULT_SHEETS_URL;
+        }
+
+        function getSheetsUrl() {
+            loadConfig();
+            return (appConfig.sheetsUrl || DEFAULT_SHEETS_URL).trim();
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            loadConfig();
+            try { records = JSON.parse(localStorage.getItem(RECORDS_KEY) || "[]"); } catch (e) { records = []; }
+            try { fingerprintRegistry = JSON.parse(localStorage.getItem(FINGERPRINTS_KEY) || "{}"); } catch (e) { fingerprintRegistry = {}; }
+            try { outbox = JSON.parse(localStorage.getItem(OUTBOX_KEY) || "[]"); } catch (e) { outbox = []; }
+            renderHistorial();
+            syncFromGoogleSheets(false);
+        });
+
+        function escapeHtml(str) {
+            return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        function formatDateTimeHuman(isoStr) {
+            if (!isoStr) return "-";
+            try {
+                const d = new Date(isoStr);
+                if (isNaN(d.getTime())) return isoStr;
+                return d.toLocaleString("es-PE", { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+            } catch (e) { return isoStr; }
+        }
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById("toast-container");
+            if (!container) return;
+            const toast = document.createElement("div");
+            toast.className = "toast-msg " + type;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => { toast.remove(); }, 3600);
+        }
+
+        function setSheetsBadgeState(state, text) {
+            const badge = document.getElementById("header-sync-badge");
+            if (badge) badge.className = "sync-badge " + (state || "");
+            document.getElementById("header-sync-text").textContent = text;
+        }
+
+        function getSedeActual(r) {
+            const list = (r && r.traslados) || [];
+            return list.length ? list[list.length - 1].sedeDestino : (r.ubicacionAlmacen || "ALMACÉN PRINCIPAL");
+        }
+
+        function mulberry32(seed) {
+            return function () {
+                let t = seed += 0x6D2B79F5;
+                t = Math.imul(t ^ t >>> 15, t | 1);
+                t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+                return ((t ^ t >>> 14) >>> 0) / 4294967296;
+            };
+        }
+
+        function generateFingerprintDataURL(hashHex) {
+            const w = 180, h = 230;
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+
+            const seed = parseInt(String(hashHex || "").slice(0, 8), 16) || 12345678;
+            const rng = mulberry32(seed);
+            const cx = w / 2 + (rng() - 0.5) * 14;
+            const cy = h * 0.48 + (rng() - 0.5) * 18;
+            const ridgeCount = 14 + Math.floor(rng() * 4);
+            const twist = (rng() - 0.5) * 0.35;
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.ellipse(w / 2, h / 2, w * 0.42, h * 0.45, 0, 0, Math.PI * 2);
+            ctx.clip();
+            ctx.strokeStyle = "#162d6b";
+            ctx.lineCap = "round";
+
+            for (let i = 1; i <= ridgeCount; i++) {
+                const rx = i * 5.2, ry = i * 7.1;
+                ctx.lineWidth = 1.7 + (rng() * 0.7);
+                ctx.globalAlpha = 0.78 + rng() * 0.2;
+                let drawing = false;
+                ctx.beginPath();
+                for (let a = 0; a <= Math.PI * 2 + 0.05; a += 0.08) {
+                    const wobble = Math.sin(a * 3 + i * 0.7 + seed * 0.001) * (1.2 + rng() * 0.8);
+                    const px = cx + (rx + wobble) * Math.cos(a) * Math.cos(twist) - (ry + wobble) * Math.sin(a) * Math.sin(twist);
+                    const py = cy + (rx + wobble) * Math.cos(a) * Math.sin(twist) + (ry + wobble) * Math.sin(a) * Math.cos(twist);
+                    if (Math.sin(a * 7 + i * 2.1 + seed) > 0.94) {
+                        if (drawing) { ctx.stroke(); ctx.beginPath(); drawing = false; }
+                        continue;
+                    }
+                    if (!drawing) { ctx.moveTo(px, py); drawing = true; }
+                    else { ctx.lineTo(px, py); }
+                }
+                if (drawing) ctx.stroke();
+            }
+            ctx.restore();
+            return canvas.toDataURL("image/png");
+        }
+
+        function hydrateFp(fp, rolFallback = "") {
+            if (!fp || typeof fp !== "object") return null;
+            return {
+                ...fp,
+                rol: fp.rol || rolFallback,
+                image: fp.image || generateFingerprintDataURL(fp.hash || "")
+            };
+        }
+
+        function hydrateRecord(rec) {
+            if (!rec || typeof rec !== "object") return rec;
+            if (rec.huellasIngreso) {
+                if (rec.huellasIngreso.entregado) rec.huellasIngreso.entregado = hydrateFp(rec.huellasIngreso.entregado, "Gestor / Recuperadora");
+                if (rec.huellasIngreso.recibido) rec.huellasIngreso.recibido = hydrateFp(rec.huellasIngreso.recibido, "Responsable de Almacén");
+            }
+            if (rec.devolucion) {
+                rec.devolucion.huellas = rec.devolucion.huellas || {};
+                if (rec.devolucion.huellas.entrega) rec.devolucion.huellas.entrega = hydrateFp(rec.devolucion.huellas.entrega, "Responsable de Almacén");
+                if (rec.devolucion.huellas.recoge) rec.devolucion.huellas.recoge = hydrateFp(rec.devolucion.huellas.recoge, "Cliente / Receptor");
+            }
+            if (Array.isArray(rec.traslados)) {
+                rec.traslados.forEach(t => {
+                    if (t && t.huellas) {
+                        if (t.huellas.entrega) t.huellas.entrega = hydrateFp(t.huellas.entrega, "Autoriza / Entrega");
+                        if (t.huellas.transportista) t.huellas.transportista = hydrateFp(t.huellas.transportista, "Transportista");
+                        if (t.huellas.recibe) t.huellas.recibe = hydrateFp(t.huellas.recibe, "Recibe Conforme");
+                    }
+                });
+            }
+            if (rec.firmaCliente) {
+                rec.firmaCliente = hydrateFp(rec.firmaCliente, "Cliente / Receptor");
+            }
+            return rec;
+        }
+
+        function bufToB64Url(buf) {
+            const bytes = new Uint8Array(buf);
+            let bin = "";
+            for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+            return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+        }
+
+        function b64UrlToBuf(b64url) {
+            const b64 = b64url.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((b64url.length + 3) % 4);
+            const bin = atob(b64);
+            const out = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+            return out.buffer;
+        }
+
+        async function computeUniqueHash(str) {
+            const input = "BM3-BIOMETRIC-V4|" + str;
+            const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+        }
+
+        async function authenticateMobileBiometric(dni, nombre, existingRecord) {
+            if (!window.PublicKeyCredential || !navigator.credentials) {
+                throw new Error("Este navegador no soporta autenticación biométrica (WebAuthn). Abra la página en HTTPS o en su celular compatible.");
+            }
+            const available = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+            if (!available) {
+                throw new Error("El dispositivo no tiene sensor biométrico/huella activo.");
+            }
+            const challenge = window.crypto.getRandomValues(new Uint8Array(32));
+            const rpId = window.location.hostname || undefined;
+
+            if (existingRecord && existingRecord.credentialIdB64) {
+                const assertion = await navigator.credentials.get({
+                    publicKey: {
+                        challenge,
+                        ...(rpId ? { rpId } : {}),
+                        allowCredentials: [{ id: b64UrlToBuf(existingRecord.credentialIdB64), type: "public-key" }],
+                        userVerification: "required",
+                        timeout: 60000
+                    }
+                });
+                if (!assertion) throw new Error("No se confirmó la huella biométrica.");
+                if (bufToB64Url(assertion.rawId) !== existingRecord.credentialIdB64) {
+                    throw new Error("La huella confirmada no coincide con la registrada para este DNI.");
+                }
+                return existingRecord;
+            } else {
+                const cred = await navigator.credentials.create({
+                    publicKey: {
+                        challenge,
+                        rp: { name: appConfig.empresaNombre || "BM3 MOTOS SRL", ...(rpId ? { id: rpId } : {}) },
+                        user: {
+                            id: new TextEncoder().encode("DNI-" + dni),
+                            name: `${dni}@bm3motos.local`,
+                            displayName: `${nombre} (DNI ${dni})`
+                        },
+                        pubKeyCredParams: [{ alg: -7, type: "public-key" }, { alg: -257, type: "public-key" }],
+                        authenticatorSelection: {
+                            authenticatorAttachment: "platform",
+                            userVerification: "required",
+                            residentKey: "preferred"
+                        },
+                        timeout: 60000
+                    }
+                });
+                if (!cred) throw new Error("No se pudo registrar la huella biométrica.");
+                const credentialIdB64 = bufToB64Url(cred.rawId);
+                const hash = await computeUniqueHash(dni + "|" + credentialIdB64);
+                return {
+                    dni,
+                    nombre,
+                    hash,
+                    credentialIdB64,
+                    image: generateFingerprintDataURL(hash),
+                    createdAt: new Date().toISOString()
+                };
+            }
+        }
+
+        function getSignerTargets(rec) {
+            const targets = [];
+
+            // 1. Entregué Conforme (Gestor / Recuperadora)
+            const gestorFp = hydrateFp(rec.huellasIngreso?.entregado, "Entregué Conforme (Gestor / Recuperadora)");
+            targets.push({
+                key: "gestor",
+                label: "Entregué Conforme (Gestor / Recuperadora)",
+                nombre: rec.entregadoPor || "",
+                dni: rec.entregadoPorDni || "",
+                fp: gestorFp,
+                applyToRecord: (r, stamped) => {
+                    r.huellasIngreso = r.huellasIngreso || {};
+                    r.huellasIngreso.entregado = stamped;
+                    if (stamped.nombre) r.entregadoPor = stamped.nombre;
+                    if (stamped.dni) r.entregadoPorDni = stamped.dni;
+                }
+            });
+
+            // 2. Transportista (si existe traslado)
+            const traList = rec.traslados || [];
+            if (traList.length > 0) {
+                const lastIdx = traList.length - 1;
+                const lastTra = traList[lastIdx];
+                const choferFp = hydrateFp(lastTra.huellas?.transportista, "Transportista");
+                targets.push({
+                    key: "transportista",
+                    label: `Transportista (${lastTra.folio || "Traslado"})`,
+                    nombre: lastTra.transportista || "",
+                    dni: lastTra.transportistaDni || "",
+                    fp: choferFp,
+                    applyToRecord: (r, stamped) => {
+                        const t = r.traslados[lastIdx];
+                        t.huellas = t.huellas || {};
+                        t.huellas.transportista = stamped;
+                        if (stamped.nombre) t.transportista = stamped.nombre;
+                        if (stamped.dni) t.transportistaDni = stamped.dni;
+                    }
+                });
+            }
+
+            // 3. Recibe Conforme (Cliente / Receptor en devolución o traslado)
+            const recogeFp = hydrateFp(
+                rec.devolucion?.huellas?.recoge || rec.firmaCliente || (traList.length ? traList[traList.length - 1].huellas?.recibe : null),
+                "Recibe Conforme"
+            );
+            const recibeNombre = rec.devolucion?.recogeNombre || rec.clienteNombre || (traList.length ? traList[traList.length - 1].recibe : "") || "";
+            const recibeDni = rec.devolucion?.recogeDni || rec.clienteDni || (traList.length ? traList[traList.length - 1].recibeDni : "") || "";
+            targets.push({
+                key: "recibe_conforme",
+                label: "Recibe Conforme",
+                nombre: recibeNombre,
+                dni: recibeDni,
+                fp: recogeFp,
+                applyToRecord: (r, stamped) => {
+                    r.firmaCliente = stamped;
+                    if (r.devolucion) {
+                        r.devolucion.huellas = r.devolucion.huellas || {};
+                        r.devolucion.huellas.recoge = stamped;
+                        if (stamped.nombre) r.devolucion.recogeNombre = stamped.nombre;
+                        if (stamped.dni) r.devolucion.recogeDni = stamped.dni;
+                    } else if (r.traslados && r.traslados.length > 0) {
+                        const t = r.traslados[r.traslados.length - 1];
+                        t.huellas = t.huellas || {};
+                        t.huellas.recibe = stamped;
+                        if (stamped.nombre) t.recibe = stamped.nombre;
+                        if (stamped.dni) t.recibeDni = stamped.dni;
+                    }
+                }
+            });
+
+            return targets;
+        }
+
+        function sanitizeRecordForSheets(rec) {
+            const copy = JSON.parse(JSON.stringify(rec));
+            if (copy.firmaCliente) delete copy.firmaCliente.image;
+            if (copy.huellasIngreso) {
+                if (copy.huellasIngreso.entregado) delete copy.huellasIngreso.entregado.image;
+                if (copy.huellasIngreso.recibido) delete copy.huellasIngreso.recibido.image;
+            }
+            if (copy.devolucion && copy.devolucion.huellas) {
+                if (copy.devolucion.huellas.entrega) delete copy.devolucion.huellas.entrega.image;
+                if (copy.devolucion.huellas.recoge) delete copy.devolucion.huellas.recoge.image;
+            }
+            if (Array.isArray(copy.traslados)) {
+                copy.traslados.forEach(t => {
+                    if (t && t.huellas) {
+                        if (t.huellas.entrega) delete t.huellas.entrega.image;
+                        if (t.huellas.transportista) delete t.huellas.transportista.image;
+                        if (t.huellas.recibe) delete t.huellas.recibe.image;
+                    }
+                });
+            }
+            return copy;
+        }
+
+        async function signRoleOnRecord(recordId, roleKey) {
+            const rec = records.find(r => r.id === recordId);
+            if (!rec) return;
+            const targets = getSignerTargets(rec);
+            const target = targets.find(t => t.key === roleKey);
+            if (!target) return;
+
+            if (target.fp && target.fp.image) {
+                openFingerprintModal(target.fp);
+                return;
+            }
+
+            let dni = String(target.dni || "").replace(/\D/g, "");
+            if (dni.length !== 8) {
+                const inputDni = prompt(`Ingrese el DNI (8 dígitos) para "${target.label}":`);
+                if (inputDni === null) return;
+                dni = inputDni.replace(/\D/g, "");
+                if (dni.length !== 8) {
+                    showToast("El DNI debe tener exactamente 8 dígitos.", "error");
+                    return;
+                }
+            }
+
+            let nombre = String(target.nombre || "").trim().toUpperCase();
+            if (!nombre) {
+                const inputNombre = prompt(`Ingrese el Nombre Completo para "${target.label}":`);
+                if (!inputNombre || !inputNombre.trim()) return;
+                nombre = inputNombre.trim().toUpperCase();
+            }
+
+            try {
+                showToast(`Solicitando huella para ${target.label}...`, "info");
+                const registryEntry = fingerprintRegistry[dni] || null;
+                const fp = await authenticateMobileBiometric(dni, nombre, registryEntry);
+
+                if (!registryEntry) {
+                    fingerprintRegistry[dni] = fp;
+                    try { localStorage.setItem(FINGERPRINTS_KEY, JSON.stringify(fingerprintRegistry)); } catch (e) {}
+                }
+
+                const stamped = {
+                    dni: fp.dni,
+                    nombre,
+                    rol: target.label,
+                    hash: fp.hash,
+                    credentialIdB64: fp.credentialIdB64 || "",
+                    image: fp.image,
+                    stampedAt: new Date().toISOString()
+                };
+
+                target.applyToRecord(rec, stamped);
+                rec.updatedAt = new Date().toISOString();
+
+                try { localStorage.setItem(RECORDS_KEY, JSON.stringify(records)); } catch (e) {}
+                renderHistorial();
+
+                const op = { action: "upsert", record: sanitizeRecordForSheets(rec) };
+                outbox.push(op);
+                try { localStorage.setItem(OUTBOX_KEY, JSON.stringify(outbox)); } catch (e) {}
+
+                await sendOp(op);
+                outbox = outbox.filter(o => o !== op);
+                try { localStorage.setItem(OUTBOX_KEY, JSON.stringify(outbox)); } catch (e) {}
+
+                showToast(`✓ Huella registrada para ${target.label}.`, "success");
+            } catch (err) {
+                showToast("Firma no completada: " + (err && err.message ? err.message : "Cancelado."), "error");
+            }
+        }
+
+        function openFingerprintModal(fp) {
+            if (!fp) return;
+            document.getElementById("fp-modal-img").src = fp.image || generateFingerprintDataURL(fp.hash || "");
+            document.getElementById("fp-modal-name").textContent = fp.nombre || "-";
+            document.getElementById("fp-modal-role").textContent = fp.rol || "Firmante verificado";
+            document.getElementById("fp-modal-dni").textContent = fp.dni || "-";
+            document.getElementById("fp-modal-date").textContent = formatDateTimeHuman(fp.stampedAt || fp.createdAt);
+            document.getElementById("fp-modal-hash").textContent = fp.hash || "-";
+            document.getElementById("fingerprint-modal").classList.remove("hidden");
+        }
+
+        function closeFingerprintModal() {
+            document.getElementById("fingerprint-modal").classList.add("hidden");
+        }
+
+        function setHistoryFilter(filter) {
+            historyFilter = filter;
+            ["all", "ALMACEN", "ENTREGADO"].forEach(key => {
+                document.getElementById("filter-" + key)?.classList.toggle("active", key === filter);
+            });
+            renderHistorial();
+        }
+
+        function renderHistorial() {
+            const listEl = document.getElementById("historial-list");
+            if (!listEl) return;
+            const query = (document.getElementById("search-historial")?.value || "").trim().toLowerCase();
+
+            const filtered = records.filter(r => {
+                if (historyFilter !== "ALL" && r.estado !== historyFilter) return false;
+                if (!query) return true;
+                return [
+                    r.folioIngreso, r.clienteDni, r.clienteNombre, r.placa, r.chasis,
+                    r.marca, r.modelo, r.devolucion?.folioDevolucion, r.devolucion?.recogeNombre
+                ].filter(Boolean).join(" ").toLowerCase().includes(query);
+            });
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div style="grid-column:1/-1; background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; padding:36px; text-align:center; color:#64748b;">
+                    <strong>No se encontraron motocicletas registradas con el filtro actual.</strong>
+                </div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(r => {
+                const isEntregado = r.estado === "ENTREGADO";
+                const statusBadge = isEntregado
+                    ? `<span class="status-badge entregado">✅ ENTREGADO</span>`
+                    : `<span class="status-badge almacen">🔒 EN ALMACÉN</span>`;
+                const devBox = isEntregado && r.devolucion ? `
+                    <div class="devolucion-info-box">
+                        <strong>Restituida (${escapeHtml(r.devolucion.folioDevolucion)}):</strong>
+                        ${escapeHtml(formatDateTimeHuman(r.devolucion.fechaDevolucion))} • Retiró: <strong>${escapeHtml(r.devolucion.recogeNombre)}</strong> (DNI ${escapeHtml(r.devolucion.recogeDni)})
+                    </div>` : "";
+                const traList = r.traslados || [];
+                const traBox = traList.length ? `
+                    <div class="traslado-info-box">
+                        <strong>Sede actual:</strong> ${escapeHtml(getSedeActual(r))} (${escapeHtml(traList[traList.length - 1].folio)})
+                    </div>` : "";
+
+                const targets = getSignerTargets(r);
+                const firmasHtml = targets.map(t => {
+                    if (t.fp && t.fp.image) {
+                        return `<div class="firma-item signed">
+                            <div class="firma-left">
+                                <div class="fp-thumb"><img src="${t.fp.image}" alt="Huella"></div>
+                                <div class="firma-meta">
+                                    <strong>${escapeHtml(t.label)}</strong>
+                                    <span>✓ ${escapeHtml(t.fp.nombre || t.nombre || "-")} • ${escapeHtml(formatDateTimeHuman(t.fp.stampedAt || t.fp.createdAt))}</span>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-outline" onclick='openFingerprintModal(${escapeHtml(JSON.stringify(t.fp))})'>Ver huella</button>
+                        </div>`;
+                    }
+                    return `<div class="firma-item">
+                        <div class="firma-left">
+                            <div class="fp-thumb"><span style="font-size:16px; color:#94a3b8;">🫆</span></div>
+                            <div class="firma-meta">
+                                <strong>${escapeHtml(t.label)}</strong>
+                                <span>${escapeHtml(t.nombre || "Pendiente de firma")} ${t.dni ? "• DNI " + escapeHtml(t.dni) : ""}</span>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-emerald" onclick="signRoleOnRecord('${escapeHtml(r.id)}', '${t.key}')">🫆 Firmar</button>
+                    </div>`;
+                }).join("");
+
+                const printButtons = [
+                    `<button type="button" class="btn btn-sm btn-primary" onclick="openPrintPreview('${escapeHtml(r.id)}', 'INGRESO')">🖨️ Acta Ingreso</button>`,
+                    isEntregado || r.devolucion
+                        ? `<button type="button" class="btn btn-sm btn-emerald" onclick="openPrintPreview('${escapeHtml(r.id)}', 'SALIDA')">🖨️ Acta Devolución</button>`
+                        : "",
+                    traList.length
+                        ? `<button type="button" class="btn btn-sm btn-outline" onclick="openTrasladoActa('${escapeHtml(r.id)}', null)">🖨️ Acta Traslado</button>`
+                        : ""
+                ].filter(Boolean).join("");
+
+                return `<article class="record-card ${isEntregado ? "status-entregado" : "status-almacen"}">
+                    <div>
+                        <div class="record-top" style="margin-bottom:10px;">
+                            <div>
+                                <span style="font-family:monospace; font-size:12px; font-weight:800; color:#475569;">${escapeHtml(r.folioIngreso)}</span>
+                                <h3 style="margin:2px 0 0; font-size:16px; font-weight:800;">${escapeHtml(r.marca)} ${escapeHtml(r.modelo)} — <span style="color:#d97706;">${escapeHtml(r.placa)}</span></h3>
+                            </div>
+                            ${statusBadge}
+                        </div>
+                        <div class="record-meta-grid">
+                            <div><span>Titular / Cliente</span><strong>${escapeHtml(r.clienteNombre)}</strong></div>
+                            <div><span>DNI / Teléfono</span><strong>${escapeHtml(r.clienteDni)} ${r.clienteTelefono ? "• " + escapeHtml(r.clienteTelefono) : ""}</strong></div>
+                            <div><span>Chasis / VIN</span><strong style="font-family:monospace;">${escapeHtml(r.chasis)}</strong></div>
+                            <div><span>Color / Km Ingreso</span><strong>${escapeHtml(r.color)} • ${escapeHtml(r.kilometraje)} km</strong></div>
+                            <div><span>Fecha Ingreso</span><strong>${escapeHtml(formatDateTimeHuman(r.fechaIngreso))}</strong></div>
+                            <div><span>Ubicación / Recibió</span><strong>${escapeHtml(getSedeActual(r))} • ${escapeHtml(r.recibidoPor)}</strong></div>
+                        </div>
+                    </div>
+                    ${devBox}
+                    ${traBox}
+                    <div class="firmas-panel">
+                        <div class="firmas-panel-title">Firmas Biométricas con Huella Dactilar</div>
+                        <div class="firmas-list">${firmasHtml}</div>
+                    </div>
+                    <div class="record-actions">${printButtons}</div>
+                </article>`;
+            }).join("");
+        }
+
+        function renderDocFingerprintBox(fp, fallbackLabel) {
+            const hydrated = hydrateFp(fp, fallbackLabel);
+            if (hydrated && hydrated.image) {
+                return `<div class="huella-box has-print" title="Clic para verificar huella" onclick='openFingerprintModal(${escapeHtml(JSON.stringify(hydrated))})'>
+                    <img src="${hydrated.image}" alt="Huella dactilar"><span class="fp-tag">Verificada</span></div>`;
+            }
+            return `<div class="huella-box">Huella<br>Digital</div>`;
+        }
+
+        function openTrasladoActa(id, idx) {
+            currentPrintRecordId = id;
+            currentTrasladoIdx = idx;
+            setPrintMode("TRASLADO");
+            document.getElementById("print-modal").classList.remove("hidden");
+        }
+
+        function openPrintPreview(recordId, mode = "INGRESO") {
+            currentPrintRecordId = recordId;
+            currentTrasladoIdx = null;
+            setPrintMode(mode);
+            document.getElementById("print-modal").classList.remove("hidden");
+        }
+
+        function closePrintModal() {
+            document.getElementById("print-modal").classList.add("hidden");
+        }
+
+        function setPrintMode(mode) {
+            currentPrintMode = mode;
+            const rec = records.find(r => r.id === currentPrintRecordId);
+            const hasTra = Boolean(rec && rec.traslados && rec.traslados.length);
+            const btnTra = document.getElementById("btn-mode-traslado");
+            if (btnTra) btnTra.classList.toggle("hidden", !hasTra);
+
+            ["INGRESO", "SALIDA", "INTEGRAL", "TRASLADO"].forEach(m => {
+                const btn = document.getElementById("btn-mode-" + m.toLowerCase());
+                if (btn) btn.className = (m === mode ? "btn btn-sm btn-amber" : "btn btn-sm btn-outline") + (m === "TRASLADO" && !hasTra ? " hidden" : "");
+            });
+
+            const container = document.getElementById("print-sheet-content");
+            if (!rec || !container) return;
+
+            if (mode === "INGRESO") container.innerHTML = buildActaIngresoHTML(rec);
+            else if (mode === "SALIDA") container.innerHTML = buildActaDevolucionHTML(rec);
+            else if (mode === "TRASLADO") {
+                const list = rec.traslados || [];
+                const t = list[currentTrasladoIdx ?? list.length - 1];
+                if (t) container.innerHTML = buildActaTrasladoHTML(rec, t);
+            } else {
+                container.innerHTML = buildActaIngresoHTML(rec) + `<div class="page-break-before"></div>` + buildActaDevolucionHTML(rec);
+            }
+        }
+
+        function preparePrint() {
+            const modal = document.getElementById("print-modal");
+            if (modal.classList.contains("hidden")) return;
+            document.getElementById("print-area").innerHTML = `<div class="a4-sheet">${document.getElementById("print-sheet-content").innerHTML}</div>`;
+            document.body.classList.add("printing-acta");
+        }
+        window.addEventListener("beforeprint", preparePrint);
+        window.addEventListener("afterprint", () => {
+            document.body.classList.remove("printing-acta");
+            document.getElementById("print-area").innerHTML = "";
+        });
+        function printActa() { preparePrint(); window.print(); }
+
+        function buildActaIngresoHTML(rec) {
+            const checklist = rec.checklist || [];
+            const half = Math.ceil(checklist.length / 2);
+            const leftParts = checklist.slice(0, half);
+            const rightParts = checklist.slice(half);
+            const renderPartRows = (arr) => arr.map(item => `<tr><td>${escapeHtml(item.parte)}</td><td style="font-weight:700; color:${item.estado === "Buen Estado" ? "#065f46" : "#b91c1c"};">${escapeHtml(item.estado)}</td></tr>`).join("");
+            const hIng = rec.huellasIngreso || {};
+
+            return `<div>
+                <div class="doc-header">
+                    <div>
+                        <div style="font-size:13px; font-weight:800; color:#0f172a;">${escapeHtml(appConfig.empresaNombre)}</div>
+                        <div style="font-size:9px; color:#475569;">RUC: ${escapeHtml(appConfig.empresaRuc)} • ${escapeHtml(appConfig.empresaDireccion)} • Tel: ${escapeHtml(appConfig.empresaTelefono)}</div>
+                        <div style="margin-top:4px; font-size:11.5px; font-weight:800; color:#d97706;">ACTA DE RECEPCIÓN E INTERNAMIENTO DE VEHÍCULO</div>
+                    </div>
+                    <div class="doc-folio-box">
+                        <div style="font-size:8.5px; font-weight:700; color:#475569;">FOLIO INTERNAMIENTO</div>
+                        <div style="font-size:13px; font-weight:800; font-family:monospace;">${escapeHtml(rec.folioIngreso)}</div>
+                        <div style="font-size:8.5px; margin-top:2px;">${escapeHtml(formatDateTimeHuman(rec.fechaIngreso))}</div>
+                    </div>
+                </div>
+                <div class="doc-sec-title">1. Datos del Titular / Deudor y Ubicación de Custodia</div>
+                <table class="doc-table">
+                    <tr><th style="width:20%;">Titular / Cliente:</th><td style="width:42%;"><strong>${escapeHtml(rec.clienteNombre)}</strong></td><th style="width:16%;">DNI / Doc.:</th><td style="width:22%; font-family:monospace;"><strong>${escapeHtml(rec.clienteDni)}</strong></td></tr>
+                    <tr><th>Teléfono:</th><td>${escapeHtml(rec.clienteTelefono || "-")}</td><th>Motivo:</th><td>${escapeHtml(rec.motivo || "-")}</td></tr>
+                    <tr><th>Ubicación Almacén:</th><td colspan="3">${escapeHtml(rec.ubicacionAlmacen || "Patio Principal de Custodia")}</td></tr>
+                </table>
+                <div class="doc-sec-title">2. Identificación Técnica de la Motocicleta</div>
+                <table class="doc-table">
+                    <tr><th style="width:16%;">Placa:</th><td style="width:34%; font-family:monospace; font-size:11px;"><strong>${escapeHtml(rec.placa)}</strong></td><th style="width:18%;">Chasis / VIN:</th><td style="width:32%; font-family:monospace;"><strong>${escapeHtml(rec.chasis)}</strong></td></tr>
+                    <tr><th>Marca:</th><td>${escapeHtml(rec.marca)}</td><th>Modelo:</th><td>${escapeHtml(rec.modelo)}</td></tr>
+                    <tr><th>Color:</th><td>${escapeHtml(rec.color)}</td><th>Km Ingreso:</th><td><strong>${escapeHtml(rec.kilometraje)} km</strong> (${escapeHtml(rec.combustibleLlaves || "-")})</td></tr>
+                </table>
+                ${checklist.length ? `
+                <div class="doc-sec-title">3. Inventario Físico y Estado de Componentes al Ingreso</div>
+                <div class="checklist-2col">
+                    <table class="doc-table"><thead><tr><th>Componente / Parte</th><th style="width:38%;">Estado</th></tr></thead><tbody>${renderPartRows(leftParts)}</tbody></table>
+                    <table class="doc-table"><thead><tr><th>Componente / Parte</th><th style="width:38%;">Estado</th></tr></thead><tbody>${renderPartRows(rightParts)}</tbody></table>
+                </div>` : ""}
+                <div class="doc-sec-title">4. Observaciones y Novedades de Recepción</div>
+                <div class="doc-obs-box">${escapeHtml(rec.observaciones || "Sin observaciones adicionales.")}</div>
+                <div class="signatures-row">
+                    <div class="sig-card">
+                        <div style="font-size:9px; font-weight:800; color:#475569; text-transform:uppercase;">Entregué Conforme (Gestor / Recuperadora)</div>
+                        <div class="sig-body-flex">
+                            <div class="sig-line-block"><strong>${escapeHtml(rec.entregadoPor || "-")}</strong><br><span>${rec.entregadoPorDni ? "DNI: " + escapeHtml(rec.entregadoPorDni) : "Firma y Sello"}</span></div>
+                            ${renderDocFingerprintBox(hIng.entregado, "Entregué Conforme (Gestor / Recuperadora)")}
+                        </div>
+                    </div>
+                    <div class="sig-card">
+                        <div style="font-size:9px; font-weight:800; color:#475569; text-transform:uppercase;">Recibí Conforme (Responsable de Almacén)</div>
+                        <div class="sig-body-flex">
+                            <div class="sig-line-block"><strong>${escapeHtml(rec.recibidoPor || "-")}</strong><br><span>${rec.recibidoPorDni ? "DNI: " + escapeHtml(rec.recibidoPorDni) : "Encargado de Almacén"}</span></div>
+                            ${renderDocFingerprintBox(hIng.recibido, "Responsable de Almacén")}
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function buildActaDevolucionHTML(rec) {
+            const dev = rec.devolucion || {
+                folioDevolucion: "DEV-" + new Date().getFullYear() + "-001",
+                fechaDevolucion: new Date().toISOString(),
+                motivoLiberacion: "Carta de Liberación / No Adeudo",
+                documentoRespaldo: "PENDIENTE",
+                kmSalida: rec.kilometraje,
+                recogeDni: rec.clienteDni,
+                recogeNombre: rec.clienteNombre,
+                calidadRecoge: "Titular del Crédito / Vehículo",
+                entregaAlmacen: rec.recibidoPor,
+                estadoSalida: "Conforme según inventario de ingreso",
+                observaciones: "",
+                huellas: {}
+            };
+            const hDev = dev.huellas || {};
+            const fpRecibe = hDev.recoge || rec.firmaCliente || null;
+
+            return `<div>
+                <div class="doc-header restitucion">
+                    <div>
+                        <div style="font-size:13px; font-weight:800; color:#0f172a;">${escapeHtml(appConfig.empresaNombre)}</div>
+                        <div style="font-size:9px; color:#475569;">RUC: ${escapeHtml(appConfig.empresaRuc)} • ${escapeHtml(appConfig.empresaDireccion)} • Tel: ${escapeHtml(appConfig.empresaTelefono)}</div>
+                        <div style="margin-top:4px; font-size:11.5px; font-weight:800; color:#065f46;">ACTA DE RESTITUCIÓN Y ENTREGA DE UNIDAD VEHICULAR</div>
+                    </div>
+                    <div class="doc-folio-box">
+                        <div style="font-size:8.5px; font-weight:700; color:#065f46;">FOLIO DEVOLUCIÓN</div>
+                        <div style="font-size:13px; font-weight:800; font-family:monospace; color:#065f46;">${escapeHtml(dev.folioDevolucion)}</div>
+                        <div style="font-size:8.5px; margin-top:2px;">Ref. Ingreso: <strong>${escapeHtml(rec.folioIngreso)}</strong></div>
+                    </div>
+                </div>
+                <div class="doc-sec-title restitucion">1. Respaldo y Autorización de Liberación</div>
+                <table class="doc-table">
+                    <tr><th style="width:22%;">Fecha/Hora Entrega:</th><td style="width:28%;"><strong>${escapeHtml(formatDateTimeHuman(dev.fechaDevolucion))}</strong></td><th style="width:22%;">Doc. de Liberación:</th><td style="width:28%; font-family:monospace;"><strong>${escapeHtml(dev.documentoRespaldo || "-")}</strong></td></tr>
+                    <tr><th>Motivo Liberación:</th><td colspan="3">${escapeHtml(dev.motivoLiberacion)}</td></tr>
+                </table>
+                <div class="doc-sec-title restitucion">2. Datos de la Unidad Vehicular Restituida</div>
+                <table class="doc-table">
+                    <tr><th style="width:16%;">Placa:</th><td style="width:34%; font-family:monospace; font-size:11px;"><strong>${escapeHtml(rec.placa)}</strong></td><th style="width:18%;">Chasis / VIN:</th><td style="width:32%; font-family:monospace;"><strong>${escapeHtml(rec.chasis)}</strong></td></tr>
+                    <tr><th>Marca / Modelo:</th><td>${escapeHtml(rec.marca)} ${escapeHtml(rec.modelo)}</td><th>Color:</th><td>${escapeHtml(rec.color)}</td></tr>
+                    <tr><th>Km Ingreso:</th><td>${escapeHtml(rec.kilometraje)} km</td><th>Km Salida:</th><td><strong>${escapeHtml(dev.kmSalida)} km</strong></td></tr>
+                </table>
+                <div class="doc-sec-title restitucion">3. Identificación del Titular / Persona que Recoge</div>
+                <table class="doc-table">
+                    <tr><th style="width:22%;">Titular Registrado:</th><td style="width:42%;">${escapeHtml(rec.clienteNombre)}</td><th style="width:14%;">DNI Titular:</th><td style="width:22%; font-family:monospace;">${escapeHtml(rec.clienteDni)}</td></tr>
+                    <tr><th>Persona que Recoge:</th><td><strong>${escapeHtml(dev.recogeNombre)}</strong></td><th>DNI Recoge:</th><td style="font-family:monospace;"><strong>${escapeHtml(dev.recogeDni)}</strong></td></tr>
+                    <tr><th>Calidad:</th><td>${escapeHtml(dev.calidadRecoge)}</td><th>Conformidad:</th><td><strong>${escapeHtml(dev.estadoSalida)}</strong></td></tr>
+                </table>
+                <div class="doc-sec-title restitucion">4. Observaciones de Entrega</div>
+                <div class="doc-obs-box">${escapeHtml(dev.observaciones || "Unidad entregada en las mismas condiciones físicas detalladas en el acta de ingreso.")}</div>
+                <div class="doc-legal-box"><strong>DECLARACIÓN DE CONFORMIDAD:</strong> El receptor declara recibir la motocicleta a su entera satisfacción, verificando sus componentes, accesorios y kilometraje, otorgando total conformidad.</div>
+                <div class="signatures-row">
+                    <div class="sig-card">
+                        <div style="font-size:9px; font-weight:800; color:#065f46; text-transform:uppercase;">Entregué Conforme (Almacén / Custodia)</div>
+                        <div class="sig-body-flex">
+                            <div class="sig-line-block"><strong>${escapeHtml(dev.entregaAlmacen || "-")}</strong><br><span>${dev.entregaAlmacenDni ? "DNI: " + escapeHtml(dev.entregaAlmacenDni) : "Responsable de Entrega"}</span></div>
+                            ${renderDocFingerprintBox(hDev.entrega, "Responsable de Almacén")}
+                        </div>
+                    </div>
+                    <div class="sig-card">
+                        <div style="font-size:9px; font-weight:800; color:#065f46; text-transform:uppercase;">Recibe Conforme</div>
+                        <div class="sig-body-flex">
+                            <div class="sig-line-block"><strong>${escapeHtml(dev.recogeNombre || "-")}</strong><br><span>DNI: ${escapeHtml(dev.recogeDni || "-")}</span></div>
+                            ${renderDocFingerprintBox(fpRecibe, "Recibe Conforme")}
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function buildActaTrasladoHTML(rec, t) {
+            const fila = (a, b, c, d) => `<tr><th style="width:18%;">${a}</th><td style="width:32%;">${escapeHtml(b || "-")}</td><th style="width:18%;">${c}</th><td style="width:32%;">${escapeHtml(d || "-")}</td></tr>`;
+            const hTra = t.huellas || {};
+            const fpRecibe = hTra.recibe || rec.firmaCliente || null;
+            const firma = (titulo, nombre, pie, fp) => `
+                <div class="sig-card">
+                    <div style="font-size:8.5px; font-weight:800; color:#1e3a8a; text-transform:uppercase;">${titulo}</div>
+                    <div class="sig-body-flex">
+                        <div class="sig-line-block"><strong>${escapeHtml(nombre || " ")}</strong><br><span>${escapeHtml(pie)}</span></div>
+                        ${renderDocFingerprintBox(fp, titulo)}
+                    </div>
+                </div>`;
+            return `<div>
+                <div class="doc-header traslado">
+                    <div>
+                        <div style="font-size:13px; font-weight:800;">${escapeHtml(appConfig.empresaNombre)}</div>
+                        <div style="font-size:9px; color:#475569;">RUC: ${escapeHtml(appConfig.empresaRuc)} • ${escapeHtml(appConfig.empresaDireccion)} • Tel: ${escapeHtml(appConfig.empresaTelefono)}</div>
+                        <div style="margin-top:4px; font-size:11.5px; font-weight:800; color:#1d4ed8;">ACTA DE TRASLADO DE VEHÍCULO ENTRE SEDES</div>
+                    </div>
+                    <div class="doc-folio-box">
+                        <div style="font-size:8.5px; font-weight:700; color:#1d4ed8;">FOLIO TRASLADO</div>
+                        <div style="font-size:13px; font-weight:800; font-family:monospace; color:#1d4ed8;">${escapeHtml(t.folio)}</div>
+                        <div style="font-size:8.5px;">Ref. Ingreso: <strong>${escapeHtml(rec.folioIngreso)}</strong></div>
+                    </div>
+                </div>
+                <div class="doc-sec-title traslado">1. Datos del Traslado</div>
+                <table class="doc-table">
+                    ${fila("Fecha / Hora:", formatDateTimeHuman(t.fecha), "Motivo:", t.motivo)}
+                    ${fila("Sede de Origen:", t.sedeOrigen, "Sede de Destino:", t.sedeDestino)}
+                    ${fila("Ubicación Destino:", t.ubicacionDestino, "Vehículo Transporte:", t.vehiculo)}
+                    ${fila("Transportista:", t.transportista, "DNI:", t.transportistaDni)}
+                </table>
+                <div class="doc-sec-title traslado">2. Unidad Trasladada</div>
+                <table class="doc-table">
+                    ${fila("Placa:", rec.placa, "Chasis / VIN:", rec.chasis)}
+                    ${fila("Marca / Modelo:", `${rec.marca} ${rec.modelo}`, "Color:", rec.color)}
+                    ${fila("Titular:", rec.clienteNombre, "DNI Titular:", rec.clienteDni)}
+                    ${fila("Km Ingreso:", `${rec.kilometraje} km`, "Combustible / Llaves:", rec.combustibleLlaves)}
+                </table>
+                <div class="doc-sec-title traslado">3. Observaciones</div>
+                <div class="doc-obs-box">${escapeHtml(t.observaciones || "Sin observaciones.")}</div>
+                <div class="signatures-row cols-3">
+                    ${firma("Autoriza / Entrega", t.entrega, t.entregaDni ? "DNI: " + t.entregaDni : "Sede de Origen", hTra.entrega)}
+                    ${firma("Transportista", t.transportista, "DNI: " + (t.transportistaDni || ""), hTra.transportista)}
+                    ${firma("Recibe Conforme", t.recibe || rec.clienteNombre, t.recibeDni ? "DNI: " + t.recibeDni : (rec.clienteDni ? "DNI: " + rec.clienteDni : "Sede de Destino"), fpRecibe)}
+                </div>
+            </div>`;
+        }
+
+        function jsonpRequest(url, timeoutMs = 12000) {
+            return new Promise((resolve, reject) => {
+                const cbName = "gs_cb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+                const script = document.createElement("script");
+                const sep = url.includes("?") ? "&" : "?";
+                let done = false;
+                const cleanup = () => {
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                    try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+                };
+                const timer = setTimeout(() => {
+                    if (done) return; done = true; cleanup();
+                    reject(new Error("Tiempo de espera agotado."));
+                }, timeoutMs);
+                window[cbName] = (data) => {
+                    if (done) return; done = true; clearTimeout(timer); cleanup(); resolve(data);
+                };
+                script.onerror = () => {
+                    if (done) return; done = true; clearTimeout(timer); cleanup();
+                    reject(new Error("Error de conexión con Apps Script."));
+                };
+                script.src = `${url}${sep}callback=${cbName}&_t=${Date.now()}`;
+                document.body.appendChild(script);
+            });
+        }
+
+        async function sendOp(op) {
+            const baseUrl = getSheetsUrl();
+            const options = {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(op)
+            };
+            try {
+                const res = await fetch(baseUrl, options);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.ok === false) throw new Error(data.error || "Error al guardar.");
+                    return;
+                }
+            } catch (e) {}
+            await fetch(baseUrl, { ...options, mode: "no-cors" });
+        }
+
+        async function syncFromGoogleSheets(showNotification = false) {
+            setSheetsBadgeState("syncing", "Sincronizando...");
+            try {
+                const baseUrl = getSheetsUrl();
+                let data = null;
+                try {
+                    const res = await fetch(`${baseUrl}?action=get_all&_t=${Date.now()}`, { redirect: "follow" });
+                    if (res.ok) data = await res.json();
+                } catch (e) {}
+                if (!data) data = await jsonpRequest(`${baseUrl}?action=get_all`);
+                if (!data || data.ok === false || !Array.isArray(data.records)) {
+                    throw new Error("Respuesta inválida del servidor.");
+                }
+
+                const deletedIds = new Set(Array.isArray(data.deleted) ? data.deleted.map(String) : []);
+                const merged = new Map(
+                    data.records
+                        .filter(r => r && r.id && !deletedIds.has(String(r.id)))
+                        .map(r => [r.id, hydrateRecord(r)])
+                );
+
+                records = Array.from(merged.values()).sort((a, b) =>
+                    new Date(b.fechaIngreso || 0).getTime() - new Date(a.fechaIngreso || 0).getTime()
+                );
+
+                try { localStorage.setItem(RECORDS_KEY, JSON.stringify(records)); } catch (e) {}
+                renderHistorial();
+                setSheetsBadgeState("online", "Sincronizado");
+                if (showNotification) showToast("Historial actualizado.", "success");
+            } catch (err) {
+                setSheetsBadgeState("error", "Sin conexión");
+                if (showNotification) showToast("No se pudo actualizar: " + err.message, "error");
+            }
+        }
+    </script>
+</body>
+</html>
