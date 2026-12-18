@@ -770,7 +770,7 @@
                     if (t && t.huellas) {
                         if (t.huellas.entrega) t.huellas.entrega = hydrateFp(t.huellas.entrega, "Autoriza / Entrega");
                         if (t.huellas.transportista) t.huellas.transportista = hydrateFp(t.huellas.transportista, "Transportista");
-                        if (t.huellas.recibe) t.huellas.recibe = hydrateFp(t.huellas.recibe, "Recibe Conforme");
+                        if (t.huellas.recibe) t.huellas.recibe = hydrateFp(t.huellas.recibe, `Recibe Conforme (${t.sedeDestino || "Sede"})`);
                     }
                 });
             }
@@ -860,6 +860,14 @@
             }
         }
 
+        function getResponsableSedeTraslado(t) {
+            if (!t || typeof t !== "object") return { nombre: "", dni: "", sede: "" };
+            const sede = t.sedeDestino || "";
+            const nombre = t.recibe || t.responsableDestino || t.recibeSede || t.encargadoDestino || "";
+            const dni = t.recibeDni || t.responsableDestinoDni || t.recibeSedeDni || "";
+            return { nombre, dni, sede };
+        }
+
         function getSignerTargets(rec) {
             const targets = [];
 
@@ -901,35 +909,62 @@
                 });
             }
 
-            // 3. Recibe Conforme (Cliente / Receptor en devolución o traslado)
-            const recogeFp = hydrateFp(
-                rec.devolucion?.huellas?.recoge || rec.firmaCliente || (traList.length ? traList[traList.length - 1].huellas?.recibe : null),
-                "Recibe Conforme"
-            );
-            const recibeNombre = rec.devolucion?.recogeNombre || rec.clienteNombre || (traList.length ? traList[traList.length - 1].recibe : "") || "";
-            const recibeDni = rec.devolucion?.recogeDni || rec.clienteDni || (traList.length ? traList[traList.length - 1].recibeDni : "") || "";
-            targets.push({
-                key: "recibe_conforme",
-                label: "Recibe Conforme",
-                nombre: recibeNombre,
-                dni: recibeDni,
-                fp: recogeFp,
-                applyToRecord: (r, stamped) => {
-                    r.firmaCliente = stamped;
-                    if (r.devolucion) {
+            // 3. Recibe Conforme:
+            // - En devolución/restitución: cliente/receptor de la devolución.
+            // - En traslado sin devolución: responsable de la sede de destino (nunca el dueño).
+            const isRestitucion = rec.estado === "ENTREGADO" || Boolean(rec.devolucion);
+            if (isRestitucion) {
+                const recogeFp = hydrateFp(rec.devolucion?.huellas?.recoge || rec.firmaCliente, "Recibe Conforme");
+                const recibeNombre = rec.devolucion?.recogeNombre || rec.clienteNombre || "";
+                const recibeDni = rec.devolucion?.recogeDni || rec.clienteDni || "";
+                targets.push({
+                    key: "recibe_conforme",
+                    label: "Recibe Conforme",
+                    nombre: recibeNombre,
+                    dni: recibeDni,
+                    fp: recogeFp,
+                    applyToRecord: (r, stamped) => {
+                        r.firmaCliente = stamped;
+                        r.devolucion = r.devolucion || {};
                         r.devolucion.huellas = r.devolucion.huellas || {};
                         r.devolucion.huellas.recoge = stamped;
                         if (stamped.nombre) r.devolucion.recogeNombre = stamped.nombre;
                         if (stamped.dni) r.devolucion.recogeDni = stamped.dni;
-                    } else if (r.traslados && r.traslados.length > 0) {
-                        const t = r.traslados[r.traslados.length - 1];
+                    }
+                });
+            } else if (traList.length > 0) {
+                const lastIdx = traList.length - 1;
+                const lastTra = traList[lastIdx];
+                const resp = getResponsableSedeTraslado(lastTra);
+                const sedeLabel = resp.sede ? `Recibe Conforme (${resp.sede})` : "Recibe Conforme (Sede)";
+                const sedeFp = hydrateFp(lastTra.huellas?.recibe, sedeLabel);
+                targets.push({
+                    key: "recibe_conforme",
+                    label: sedeLabel,
+                    nombre: resp.nombre,
+                    dni: resp.dni,
+                    fp: sedeFp,
+                    applyToRecord: (r, stamped) => {
+                        const t = r.traslados[lastIdx];
                         t.huellas = t.huellas || {};
                         t.huellas.recibe = stamped;
                         if (stamped.nombre) t.recibe = stamped.nombre;
                         if (stamped.dni) t.recibeDni = stamped.dni;
                     }
-                }
-            });
+                });
+            } else {
+                const recogeFp = hydrateFp(rec.firmaCliente, "Recibe Conforme");
+                targets.push({
+                    key: "recibe_conforme",
+                    label: "Recibe Conforme",
+                    nombre: rec.clienteNombre || "",
+                    dni: rec.clienteDni || "",
+                    fp: recogeFp,
+                    applyToRecord: (r, stamped) => {
+                        r.firmaCliente = stamped;
+                    }
+                });
+            }
 
             return targets;
         }
@@ -1082,9 +1117,12 @@
                         ${escapeHtml(formatDateTimeHuman(r.devolucion.fechaDevolucion))} • Retiró: <strong>${escapeHtml(r.devolucion.recogeNombre)}</strong> (DNI ${escapeHtml(r.devolucion.recogeDni)})
                     </div>` : "";
                 const traList = r.traslados || [];
-                const traBox = traList.length ? `
+                const lastTra = traList.length ? traList[traList.length - 1] : null;
+                const respSede = getResponsableSedeTraslado(lastTra);
+                const traBox = lastTra ? `
                     <div class="traslado-info-box">
-                        <strong>Sede actual:</strong> ${escapeHtml(getSedeActual(r))} (${escapeHtml(traList[traList.length - 1].folio)})
+                        <strong>Sede actual:</strong> ${escapeHtml(getSedeActual(r))} (${escapeHtml(lastTra.folio)})
+                        ${respSede.nombre ? ` • Responsable: <strong>${escapeHtml(respSede.nombre)}</strong>` : ""}
                     </div>` : "";
 
                 const targets = getSignerTargets(r);
@@ -1351,7 +1389,9 @@
         function buildActaTrasladoHTML(rec, t) {
             const fila = (a, b, c, d) => `<tr><th style="width:18%;">${a}</th><td style="width:32%;">${escapeHtml(b || "-")}</td><th style="width:18%;">${c}</th><td style="width:32%;">${escapeHtml(d || "-")}</td></tr>`;
             const hTra = t.huellas || {};
-            const fpRecibe = hTra.recibe || rec.firmaCliente || null;
+            const resp = getResponsableSedeTraslado(t);
+            const fpRecibe = hTra.recibe || null;
+            const cargoRecibe = t.recibeCargo || t.cargoDestino || (resp.sede ? `Responsable de ${resp.sede}` : "Responsable de Sede de Destino");
             const firma = (titulo, nombre, pie, fp) => `
                 <div class="sig-card">
                     <div style="font-size:8.5px; font-weight:800; color:#1e3a8a; text-transform:uppercase;">${titulo}</div>
@@ -1379,6 +1419,7 @@
                     ${fila("Sede de Origen:", t.sedeOrigen, "Sede de Destino:", t.sedeDestino)}
                     ${fila("Ubicación Destino:", t.ubicacionDestino, "Vehículo Transporte:", t.vehiculo)}
                     ${fila("Transportista:", t.transportista, "DNI:", t.transportistaDni)}
+                    ${fila("Responsable Destino:", resp.nombre || cargoRecibe, "DNI Responsable:", resp.dni)}
                 </table>
                 <div class="doc-sec-title traslado">2. Unidad Trasladada</div>
                 <table class="doc-table">
@@ -1392,7 +1433,7 @@
                 <div class="signatures-row cols-3">
                     ${firma("Autoriza / Entrega", t.entrega, t.entregaDni ? "DNI: " + t.entregaDni : "Sede de Origen", hTra.entrega)}
                     ${firma("Transportista", t.transportista, "DNI: " + (t.transportistaDni || ""), hTra.transportista)}
-                    ${firma("Recibe Conforme", t.recibe || rec.clienteNombre, t.recibeDni ? "DNI: " + t.recibeDni : (rec.clienteDni ? "DNI: " + rec.clienteDni : "Sede de Destino"), fpRecibe)}
+                    ${firma("Recibe Conforme", resp.nombre, resp.dni ? `DNI: ${resp.dni} • ${cargoRecibe}` : cargoRecibe, fpRecibe)}
                 </div>
             </div>`;
         }
