@@ -909,11 +909,8 @@
                 });
             }
 
-            // 3. Recibe Conforme:
-            // - En devolución/restitución: cliente/receptor de la devolución.
-            // - En traslado sin devolución: responsable de la sede de destino (nunca el dueño).
-            const isRestitucion = rec.estado === "ENTREGADO" || Boolean(rec.devolucion);
-            if (isRestitucion) {
+            // 3. Recibe Conforme: solo se muestra cuando la unidad está en estado "ENTREGADO"
+            if (rec.estado === "ENTREGADO") {
                 const recogeFp = hydrateFp(rec.devolucion?.huellas?.recoge || rec.firmaCliente, "Recibe Conforme");
                 const recibeNombre = rec.devolucion?.recogeNombre || rec.clienteNombre || "";
                 const recibeDni = rec.devolucion?.recogeDni || rec.clienteDni || "";
@@ -930,38 +927,6 @@
                         r.devolucion.huellas.recoge = stamped;
                         if (stamped.nombre) r.devolucion.recogeNombre = stamped.nombre;
                         if (stamped.dni) r.devolucion.recogeDni = stamped.dni;
-                    }
-                });
-            } else if (traList.length > 0) {
-                const lastIdx = traList.length - 1;
-                const lastTra = traList[lastIdx];
-                const resp = getResponsableSedeTraslado(lastTra);
-                const sedeLabel = resp.sede ? `Recibe Conforme (${resp.sede})` : "Recibe Conforme (Sede)";
-                const sedeFp = hydrateFp(lastTra.huellas?.recibe, sedeLabel);
-                targets.push({
-                    key: "recibe_conforme",
-                    label: sedeLabel,
-                    nombre: resp.nombre,
-                    dni: resp.dni,
-                    fp: sedeFp,
-                    applyToRecord: (r, stamped) => {
-                        const t = r.traslados[lastIdx];
-                        t.huellas = t.huellas || {};
-                        t.huellas.recibe = stamped;
-                        if (stamped.nombre) t.recibe = stamped.nombre;
-                        if (stamped.dni) t.recibeDni = stamped.dni;
-                    }
-                });
-            } else {
-                const recogeFp = hydrateFp(rec.firmaCliente, "Recibe Conforme");
-                targets.push({
-                    key: "recibe_conforme",
-                    label: "Recibe Conforme",
-                    nombre: rec.clienteNombre || "",
-                    dni: rec.clienteDni || "",
-                    fp: recogeFp,
-                    applyToRecord: (r, stamped) => {
-                        r.firmaCliente = stamped;
                     }
                 });
             }
